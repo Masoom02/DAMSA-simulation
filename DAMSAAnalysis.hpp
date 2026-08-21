@@ -34,8 +34,10 @@ public:
     const G4double* GetDetectorPositronEnergies() const { return fDetectorPositronEnergies; }
     const G4double* GetDetectorPositronAngles() const { return fDetectorPositronAngles; }
     
-    const G4double* GetDetectorPhotonTOF()  const { return fDetectorPhotonTOF; }
-    const G4double* GetDetectorNeutronTOF() const { return fDetectorNeutronTOF; }
+    const G4double* GetDetectorPhotonTOF()   const { return fDetectorPhotonTOF; }
+    const G4double* GetDetectorNeutronTOF()  const { return fDetectorNeutronTOF; }
+    const G4double* GetDetectorElectronTOF() const { return fDetectorElectronTOF; }
+    const G4double* GetDetectorPositronTOF() const { return fDetectorPositronTOF; }
     
 private:
     DAMSAAnalysis();
@@ -74,12 +76,14 @@ private:
     static const int kMaxElectrons = 1000;
     G4double fDetectorElectronEnergies[kMaxElectrons];
     G4double fDetectorElectronAngles[kMaxElectrons];
+    G4double fDetectorElectronTOF[kMaxElectrons];
     G4int fDetectorElectronCount;
     
     // Positron histogram storage
     static const int kMaxPositrons = 1000;
     G4double fDetectorPositronEnergies[kMaxPositrons];
     G4double fDetectorPositronAngles[kMaxPositrons];
+    G4double fDetectorPositronTOF[kMaxPositrons];
     G4int fDetectorPositronCount;
 };
 
