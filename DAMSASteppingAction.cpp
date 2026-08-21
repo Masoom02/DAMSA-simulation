@@ -36,10 +36,14 @@ void DAMSASteppingAction::UserSteppingAction(const G4Step* step)
     G4double globalTime = step->GetPostStepPoint()->GetGlobalTime(); // Geant4 ns
     if(volName == "ScoringVolume") {
         DAMSAAnalysis::Instance()->RecordParticle(particleName, energy, "DetectorEntrance", angle, globalTime);
-        track->SetTrackStatus(fStopAndKill);
+        // Electrons and positrons continue to CsI calorimeter; photons and neutrons are stopped here
+        if(particleName != "e-" && particleName != "e+") {
+            track->SetTrackStatus(fStopAndKill);
+        }
     }
     else if(volName == "TargetExitVolume") {
-        DAMSAAnalysis::Instance()->RecordParticle(particleName, energy, "TargetExit", angle, globalTime);
+        // Record particle counts only; TOF is not measured at target exit
+        DAMSAAnalysis::Instance()->RecordParticle(particleName, energy, "TargetExit", angle);
         // Don't kill track - let it continue to detector
     }
 }

@@ -27,8 +27,10 @@ DAMSAAnalysis::DAMSAAnalysis()
   fDetectorPositronCount(0)
 {
     // Zero-initialise TOF arrays so valgrind is happy even if never filled
-    for(int i = 0; i < kMaxPhotons;   i++) fDetectorPhotonTOF[i]  = 0.;
-    for(int i = 0; i < kMaxNeutrons;  i++) fDetectorNeutronTOF[i] = 0.;
+    for(int i = 0; i < kMaxPhotons;   i++) fDetectorPhotonTOF[i]   = 0.;
+    for(int i = 0; i < kMaxNeutrons;  i++) fDetectorNeutronTOF[i]  = 0.;
+    for(int i = 0; i < kMaxElectrons; i++) fDetectorElectronTOF[i] = 0.;
+    for(int i = 0; i < kMaxPositrons; i++) fDetectorPositronTOF[i] = 0.;
 }
 
 DAMSAAnalysis::~DAMSAAnalysis()
@@ -66,7 +68,8 @@ void DAMSAAnalysis::RecordParticle(const G4String& particleName, G4double energy
             fDetectorElectrons++;
             if(fDetectorElectronCount < kMaxElectrons) {
                 fDetectorElectronEnergies[fDetectorElectronCount] = energy;
-                fDetectorElectronAngles[fDetectorElectronCount] = angle;
+                fDetectorElectronAngles[fDetectorElectronCount]   = angle;
+                fDetectorElectronTOF[fDetectorElectronCount]      = tof;
                 fDetectorElectronCount++;
             }
         }
@@ -74,7 +77,8 @@ void DAMSAAnalysis::RecordParticle(const G4String& particleName, G4double energy
             fDetectorPositrons++;
             if(fDetectorPositronCount < kMaxPositrons) {
                 fDetectorPositronEnergies[fDetectorPositronCount] = energy;
-                fDetectorPositronAngles[fDetectorPositronCount] = angle;
+                fDetectorPositronAngles[fDetectorPositronCount]   = angle;
+                fDetectorPositronTOF[fDetectorPositronCount]      = tof;
                 fDetectorPositronCount++;
             }
         }
@@ -334,6 +338,16 @@ void DAMSAAnalysis::PrintTOFSummary() const
         csv << "neutron,"
             << std::fixed << std::setprecision(6)
             << fDetectorNeutronTOF[i] / ns << "\n";
+    }
+    for(G4int i = 0; i < fDetectorElectronCount; i++) {
+        csv << "electron,"
+            << std::fixed << std::setprecision(6)
+            << fDetectorElectronTOF[i] / ns << "\n";
+    }
+    for(G4int i = 0; i < fDetectorPositronCount; i++) {
+        csv << "positron,"
+            << std::fixed << std::setprecision(6)
+            << fDetectorPositronTOF[i] / ns << "\n";
     }
     csv.close();
     G4cout << "TOF data written to " << csvName << G4endl;
